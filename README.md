@@ -31,7 +31,9 @@ your Zed settings:
 }
 ```
 
-The extension never runs a program from inside the project by itself.
+The extension never runs a program from inside the project by itself. A project's own
+`.zed/settings.json` could also set this command: Zed opens projects you have not trusted
+in Restricted Mode, where project settings are not applied and no language server runs.
 
 ## Install from this folder
 
