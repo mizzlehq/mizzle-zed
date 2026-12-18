@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+          components: clippy, rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --target wasm32-wasip2 -- -D warnings
+      - run: cargo build --release --target wasm32-wasip2
+
+  queries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The grammar at the pinned commit
+        run: |
+          rev=$(sed -n 's/^rev = "\(.*\)"/\1/p' extension.toml)
+          git clone -q https://github.com/mizzlehq/tree-sitter-mizzle grammar
+          git -C grammar checkout -q "$rev"
+      - uses: tree-sitter/setup-action/cli@v2
+      - name: Each query fits the grammar
+        working-directory: grammar
+        run: |
+          for q in ../languages/mizzle/*.scm; do
+            echo "$q"
+            tree-sitter query "$q" test/corpus/../highlight/schema.mizzle > /dev/null
+          done

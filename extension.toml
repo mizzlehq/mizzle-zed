@@ -1,0 +1,15 @@
+id = "mizzle"
+name = "mizzle"
+version = "0.1.0"
+schema_version = 1
+authors = ["mizzle contributors"]
+description = "Colors, errors and formatting for .mizzle schema files (mizzle ORM)"
+repository = "https://github.com/mizzlehq/mizzle-zed"
+
+[grammars.mizzle]
+repository = "https://github.com/mizzlehq/tree-sitter-mizzle"
+rev = "73ecabfb73823079f34bc077de333e620de4c6b4"
+
+[language_servers.mizzle]
+name = "mizzle"
+languages = ["mizzle"]
