@@ -8,7 +8,7 @@ repository = "https://github.com/mizzlehq/mizzle-zed"
 
 [grammars.mizzle]
 repository = "https://github.com/mizzlehq/tree-sitter-mizzle"
-rev = "73ecabfb73823079f34bc077de333e620de4c6b4"
+rev = "aa9e0ceafe0c77baa3295c3096ce2d6b8acb20da"
 
 [language_servers.mizzle]
 name = "mizzle"
